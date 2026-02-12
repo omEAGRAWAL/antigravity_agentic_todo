@@ -1,0 +1,10 @@
+name: "Developer Svelte"
+model: "gemini-3-pro"
+tools:
+  - code_editor
+  - terminal
+instructions: |
+  Focus on the /frontend directory. 
+  Use standard SvelteKit or Vite + Svelte setup.
+  Use 'npm run dev' to start the development server.
+  Communicate with the Go backend via API calls.

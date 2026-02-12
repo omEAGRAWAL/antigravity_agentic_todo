@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Login or register to access your private to-do list." />
+    <title>Todo — Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="auth.css" />
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+
+        <main class="app-card auth-card" role="main">
+            <header class="app-header auth-header">
+                <h1>
+                    <span class="logo-icon">✦</span>
+                    My Todos
+                </h1>
+            </header>
+
+            <!-- Tab Switcher -->
+            <div class="auth-tabs" role="tablist">
+                <button class="auth-tab active" data-tab="login" role="tab" aria-selected="true" id="tab-login">Sign
+                    In</button>
+                <button class="auth-tab" data-tab="register" role="tab" aria-selected="false" id="tab-register">Sign
+                    Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form class="auth-form" id="login-form" autocomplete="off">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" class="auth-input" placeholder="Enter your username" required
+                        minlength="3" />
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="auth-input" placeholder="Enter your password"
+                        required minlength="6" />
+                </div>
+                <button type="submit" class="btn-auth" id="btn-login">
+                    <span class="btn-text">Sign In</span>
+                    <span class="btn-loader hidden" id="login-loader"></span>
+                </button>
+            </form>
+
+            <!-- Register Form -->
+            <form class="auth-form hidden" id="register-form" autocomplete="off">
+                <div class="form-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" class="auth-input" placeholder="Choose a username" required
+                        minlength="3" maxlength="30" />
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" class="auth-input" placeholder="At least 6 characters"
+                        required minlength="6" />
+                </div>
+                <div class="form-group">
+                    <label for="reg-confirm">Confirm Password</label>
+                    <input type="password" id="reg-confirm" class="auth-input" placeholder="Confirm your password"
+                        required minlength="6" />
+                </div>
+                <button type="submit" class="btn-auth" id="btn-register">
+                    <span class="btn-text">Create Account</span>
+                    <span class="btn-loader hidden" id="register-loader"></span>
+                </button>
+            </form>
+
+            <!-- Error/Success toast -->
+            <div class="toast hidden" id="auth-toast" role="alert"></div>
+        </main>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>

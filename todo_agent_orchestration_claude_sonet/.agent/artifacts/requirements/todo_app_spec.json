@@ -1,0 +1,100 @@
+{
+  "project": "Todo Application",
+  "version": "1.0.0",
+  "analyst": "Business Analyst Agent",
+  "date": "2026-02-12",
+  "summary": "A full-stack To-Do application with a premium, modern UI and a clean REST API backend.",
+
+  "user_stories": [
+    {
+      "id": "US-001",
+      "story": "As a user, I want to add a new task so that I can track things I need to do.",
+      "acceptance_criteria": [
+        "A text input field and an 'Add' button are visible",
+        "Submitting an empty task shows a validation error",
+        "After adding, the task appears in the list immediately"
+      ]
+    },
+    {
+      "id": "US-002",
+      "story": "As a user, I want to mark a task as complete so that I can track my progress.",
+      "acceptance_criteria": [
+        "Each task has a checkbox or toggle",
+        "Completed tasks have a visual strike-through or dimmed style",
+        "The completion state persists after refresh"
+      ]
+    },
+    {
+      "id": "US-003",
+      "story": "As a user, I want to edit a task's text so that I can fix typos or update descriptions.",
+      "acceptance_criteria": [
+        "Double-clicking or clicking an edit icon enables inline editing",
+        "Pressing Enter or clicking Save commits the change",
+        "Pressing Escape cancels the edit"
+      ]
+    },
+    {
+      "id": "US-004",
+      "story": "As a user, I want to delete a task so that I can remove items I no longer need.",
+      "acceptance_criteria": [
+        "Each task has a delete button",
+        "Clicking delete removes the task from the list and backend"
+      ]
+    },
+    {
+      "id": "US-005",
+      "story": "As a user, I want to filter tasks by status (All, Active, Completed) so that I can focus on what matters.",
+      "acceptance_criteria": [
+        "Three filter buttons: All, Active, Completed",
+        "The active filter is visually highlighted",
+        "Filtering updates the visible list without a page reload"
+      ]
+    }
+  ],
+
+  "tech_stack": {
+    "frontend": "HTML + Vanilla CSS + Vanilla JavaScript (single-page, no framework)",
+    "backend": "Node.js + Express REST API",
+    "database": "JSON file (db.json) for simplicity",
+    "dev_server": "Express serves static frontend files"
+  },
+
+  "api_contract": {
+    "base_url": "/api/todos",
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/todos",
+        "description": "List all todos",
+        "response": "[{ id, text, completed, createdAt }]"
+      },
+      {
+        "method": "POST",
+        "path": "/api/todos",
+        "description": "Create a new todo",
+        "request_body": "{ text: string }",
+        "response": "{ id, text, completed, createdAt }"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/todos/:id",
+        "description": "Update a todo (text or completed status)",
+        "request_body": "{ text?: string, completed?: boolean }",
+        "response": "{ id, text, completed, createdAt }"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/todos/:id",
+        "description": "Delete a todo",
+        "response": "{ message: 'Deleted' }"
+      }
+    ]
+  },
+
+  "non_functional": {
+    "responsive": true,
+    "dark_mode": true,
+    "animations": "Smooth micro-animations on add/delete/toggle",
+    "accessibility": "Keyboard navigation, ARIA labels on interactive elements"
+  }
+}

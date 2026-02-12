@@ -1,0 +1,97 @@
+{
+  "users": [
+    {
+      "id": "fe9c00bd-1dc4-408f-85a2-ba4712a08ed8",
+      "username": "alice",
+      "password": "$2b$10$w/AnWGcH2VdVEo3nNZrAL.Wu9.f1QxMBvbxVJjhoKoHUlTE0xQPRu"
+    },
+    {
+      "id": "a95cbea9-94ff-4797-a2a0-3b62633a98cf",
+      "username": "bob",
+      "password": "$2b$10$moID2IySRdDsKotNGhP7W.YovdCabgJ8jowzqKpFpxCOeFSj5UGqu"
+    },
+    {
+      "id": "59e56d54-966c-449f-ac68-1b29cd3bb65c",
+      "username": "eee",
+      "password": "$2b$10$r2wSkA8VujbGFDqULYfP6eqAj5Ty4IWzTyxsRxiuGcJmFNwNBdgve"
+    },
+    {
+      "id": "9e174086-1908-4340-823b-eadc1d872d22",
+      "username": "qa_pri_1770879380100",
+      "password": "$2b$10$zOxUjjikdvPOToM4NpmvQeIRUrIdXdGcf1FQwJ1ezQA5C5N6MLNbC"
+    }
+  ],
+  "todos": [
+    {
+      "id": "7031bf6c-8704-4b40-aeb5-fdc8832a8386",
+      "userId": "fe9c00bd-1dc4-408f-85a2-ba4712a08ed8",
+      "text": "Alice private todo",
+      "completed": false,
+      "createdAt": "2026-02-12T06:18:03.697Z"
+    },
+    {
+      "id": "478aa402-5350-4365-848d-1305d1f323a1",
+      "userId": "59e56d54-966c-449f-ac68-1b29cd3bb65c",
+      "text": "zxczdad",
+      "completed": true,
+      "createdAt": "2026-02-12T06:30:13.390Z",
+      "priority": "high"
+    },
+    {
+      "id": "bf718fa5-5906-4359-a804-d32c9ecd6545",
+      "userId": "9e174086-1908-4340-823b-eadc1d872d22",
+      "text": "Urgent task",
+      "priority": "high",
+      "completed": false,
+      "createdAt": "2026-02-12T06:56:20.393Z"
+    },
+    {
+      "id": "bee3e5e6-c521-42f7-9bdd-295ee85b97e0",
+      "userId": "9e174086-1908-4340-823b-eadc1d872d22",
+      "text": "Normal task",
+      "priority": "low",
+      "completed": false,
+      "createdAt": "2026-02-12T06:56:20.398Z"
+    },
+    {
+      "id": "2112954e-ab31-4098-9037-7b5f2c176bb3",
+      "userId": "59e56d54-966c-449f-ac68-1b29cd3bb65c",
+      "text": "asdas",
+      "priority": "high",
+      "completed": false,
+      "createdAt": "2026-02-12T06:57:28.978Z"
+    },
+    {
+      "id": "e11eb28b-9743-476b-84a6-f17df2df1fda",
+      "userId": "59e56d54-966c-449f-ac68-1b29cd3bb65c",
+      "text": "asdas",
+      "priority": "high",
+      "completed": false,
+      "createdAt": "2026-02-12T06:57:28.985Z"
+    },
+    {
+      "id": "7b6fb42a-1835-4dd6-a093-3955eecd22b1",
+      "userId": "59e56d54-966c-449f-ac68-1b29cd3bb65c",
+      "text": "asdas",
+      "priority": "high",
+      "completed": false,
+      "createdAt": "2026-02-12T06:57:28.990Z"
+    },
+    {
+      "id": "d8597d05-d588-47d6-a02f-d023efaad4e3",
+      "userId": "59e56d54-966c-449f-ac68-1b29cd3bb65c",
+      "text": "d",
+      "priority": "low",
+      "completed": false,
+      "createdAt": "2026-02-12T06:57:34.493Z"
+    },
+    {
+      "id": "3cf53634-d925-4a28-a946-83bcd6c572f7",
+      "userId": "59e56d54-966c-449f-ac68-1b29cd3bb65c",
+      "text": "asxsa",
+      "priority": "high",
+      "completed": false,
+      "createdAt": "2026-02-12T07:21:47.514Z"
+    }
+  ]
+}

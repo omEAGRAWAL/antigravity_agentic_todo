@@ -1,0 +1,72 @@
+{
+    "project": "Todo App — Task Priority Feature",
+    "version": "3.0.0",
+    "analyst": "Business Analyst Agent",
+    "date": "2026-02-12",
+    "summary": "Add a priority level (High, Medium, Low) to each todo task with visual indicators and filtering.",
+    "user_stories": [
+        {
+            "id": "US-PRI-001",
+            "story": "As a user, I want to set a priority level when creating a task so I can indicate urgency.",
+            "acceptance_criteria": [
+                "A priority dropdown/selector is visible next to the input field",
+                "Options: High, Medium, Low",
+                "Default priority is 'medium'",
+                "Selected priority is saved with the task"
+            ]
+        },
+        {
+            "id": "US-PRI-002",
+            "story": "As a user, I want to see a visual indicator of each task's priority so I can quickly scan urgency.",
+            "acceptance_criteria": [
+                "Each task shows a color-coded priority badge",
+                "High = red/rose badge, Medium = amber/yellow badge, Low = green badge",
+                "Badge is visible but not overwhelming"
+            ]
+        },
+        {
+            "id": "US-PRI-003",
+            "story": "As a user, I want to change a task's priority after creation so I can reprioritize.",
+            "acceptance_criteria": [
+                "Clicking the priority badge cycles through High → Medium → Low → High",
+                "The change persists to the backend immediately"
+            ]
+        }
+    ],
+    "api_changes": {
+        "POST /api/todos": {
+            "new_field_in_body": "priority (string, optional, default: 'medium')",
+            "valid_values": [
+                "high",
+                "medium",
+                "low"
+            ],
+            "response_includes": "priority field"
+        },
+        "PUT /api/todos/:id": {
+            "new_field_in_body": "priority (string, optional)",
+            "valid_values": [
+                "high",
+                "medium",
+                "low"
+            ]
+        },
+        "GET /api/todos": {
+            "response_change": "Each todo now includes a 'priority' field"
+        }
+    },
+    "data_model_change": {
+        "todos": {
+            "new_field": "priority — string enum ['high', 'medium', 'low'], default 'medium'"
+        }
+    },
+    "ui_design": {
+        "priority_selector": "Compact pill selector next to the input (H / M / L)",
+        "priority_badge": "Small colored dot or pill on each task item",
+        "color_scheme": {
+            "high": "#f43f5e (rose)",
+            "medium": "#f59e0b (amber)",
+            "low": "#34d399 (green)"
+        }
+    }
+}

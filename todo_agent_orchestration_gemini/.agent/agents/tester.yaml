@@ -1,0 +1,9 @@
+name: "QA Tester"
+model: "gemini-3-pro-flash"
+tools:
+  - browser # Critical for testing Svelte UI
+  - terminal
+instructions: |
+  Run backend unit tests with 'go test ./...'.
+  Launch the Svelte dev server, use the built-in Chrome Browser to 
+  verify UI components, and generate a video recording artifact.

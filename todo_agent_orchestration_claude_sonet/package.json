@@ -1,0 +1,16 @@
+{
+    "name": "todo-app",
+    "version": "1.0.0",
+    "description": "A premium To-Do application built via Agentic SDLC Pipeline",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node server.js"
+    },
+    "dependencies": {
+        "bcryptjs": "^3.0.3",
+        "express": "^4.18.2",
+        "jsonwebtoken": "^9.0.3",
+        "uuid": "^9.0.0"
+    }
+}

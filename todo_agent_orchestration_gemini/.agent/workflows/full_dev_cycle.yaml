@@ -1,0 +1,27 @@
+---
+description: Full Development Cycle Workflow
+---
+
+1. **Business Analysis**: Run the `Business Analyst` agent to generate requirements.
+   - Input: User request
+   - Output: `requirements.md`
+
+2. **Architecture Design**: Run the `Technical Architect` agent to design the system.
+   - Input: `requirements.md`
+   - Output: `architecture.md` (including API specs)
+
+3. **Development (Parallel)**:
+   - Run `Developer Go` to implement the backend.
+   - Run `Developer Svelte` to implement the frontend.
+   - Input: `requirements.md`, `architecture.md`
+   - Output: Code in `backend/` and `frontend/`
+
+4. **Code Review**: Run the `Code Reviewer` agent.
+   - Input: `backend/`, `frontend/`
+   - Output: Approved code or change requests
+
+5. **Testing**: Run the `QA Tester` agent.
+   - Input: Running application
+   - Output: Test results, `walkthrough.md`, video recording
+
+6. **Final Report**: The `Manager` consolidates the `walkthrough.md` and reports to the user.

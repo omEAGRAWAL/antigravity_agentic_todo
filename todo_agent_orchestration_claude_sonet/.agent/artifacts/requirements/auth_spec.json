@@ -1,0 +1,98 @@
+{
+    "project": "Todo App — Authentication Module",
+    "version": "2.0.0",
+    "analyst": "Business Analyst Agent",
+    "date": "2026-02-12",
+    "summary": "Add JWT-based authentication to the existing Todo app. Each user gets their own private todo list.",
+    "user_stories": [
+        {
+            "id": "US-AUTH-001",
+            "story": "As a new user, I want to register with a username and password so I can create my own account.",
+            "acceptance_criteria": [
+                "Registration form with username and password fields",
+                "Username must be unique — show error if taken",
+                "Password must be at least 6 characters",
+                "After successful registration, auto-login and redirect to todos"
+            ]
+        },
+        {
+            "id": "US-AUTH-002",
+            "story": "As a returning user, I want to log in so I can access my private todo list.",
+            "acceptance_criteria": [
+                "Login form with username and password fields",
+                "Invalid credentials show an error message",
+                "After login, redirect to todo list",
+                "JWT token stored in localStorage"
+            ]
+        },
+        {
+            "id": "US-AUTH-003",
+            "story": "As a logged-in user, I want my todos to be private so no one else can see them.",
+            "acceptance_criteria": [
+                "All /api/todos endpoints require a valid JWT",
+                "Todos are scoped to the authenticated user (userId field)",
+                "Unauthenticated requests get 401 Unauthorized"
+            ]
+        },
+        {
+            "id": "US-AUTH-004",
+            "story": "As a user, I want to log out so I can secure my session.",
+            "acceptance_criteria": [
+                "A logout button is visible when logged in",
+                "Clicking logout clears the token and redirects to login",
+                "After logout, todo API calls are blocked"
+            ]
+        },
+        {
+            "id": "US-AUTH-005",
+            "story": "As a user, I want to see my username displayed so I know I'm logged into the right account.",
+            "acceptance_criteria": [
+                "The header shows 'Hello, {username}' when logged in",
+                "The username comes from the JWT payload, not an extra API call"
+            ]
+        }
+    ],
+    "api_contract": {
+        "auth_endpoints": [
+            {
+                "method": "POST",
+                "path": "/api/auth/register",
+                "description": "Register a new user",
+                "request_body": "{ username: string, password: string }",
+                "response_success": "{ token: string, user: { id, username } }",
+                "response_error": "400: { error: 'Username already exists' }"
+            },
+            {
+                "method": "POST",
+                "path": "/api/auth/login",
+                "description": "Login an existing user",
+                "request_body": "{ username: string, password: string }",
+                "response_success": "{ token: string, user: { id, username } }",
+                "response_error": "401: { error: 'Invalid credentials' }"
+            }
+        ],
+        "modified_endpoints": [
+            {
+                "method": "ALL",
+                "path": "/api/todos/*",
+                "change": "Add JWT auth middleware — req.user.id used to scope todos",
+                "header_required": "Authorization: Bearer <token>"
+            }
+        ]
+    },
+    "data_model": {
+        "users": {
+            "id": "uuid",
+            "username": "string (unique)",
+            "password": "string (bcrypt hashed)"
+        },
+        "todos": {
+            "added_field": "userId — links todo to its owner"
+        }
+    },
+    "tech_decisions": {
+        "hashing": "bcryptjs (pure JS, no native deps)",
+        "jwt": "jsonwebtoken package",
+        "storage": "db.json gets a 'users' array alongside 'todos'"
+    }
+}

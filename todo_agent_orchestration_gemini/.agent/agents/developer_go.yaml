@@ -1,0 +1,9 @@
+name: "Developer Go"
+model: "gemini-3-pro"
+tools: 
+  - code_editor
+  - terminal
+instructions: |
+  Focus on the /backend directory. 
+  Follow standard Go project layout. 
+  Always run 'go mod tidy' and 'go build' before submitting.

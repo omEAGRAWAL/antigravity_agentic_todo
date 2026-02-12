@@ -1,0 +1,59 @@
+version: "2.0"
+project: "Automated_SDLC_Swarm"
+
+# Agent Definitions
+agents:
+  manager:
+    role: "Primary Orchestrator"
+    instructions: "./rules/manager.md"
+    allow_sub_tasking: true
+
+  analyst:
+    role: "Business Analyst"
+    instructions: "./rules/analyst.md"
+    capabilities: ["requirement_mapping"]
+
+  developer_pool:
+    role: "Software Engineers"
+    count: 2
+    instructions: "./rules/developer.md"
+    collaboration_mode: "parallel"
+
+  qa_engineer:
+    role: "Quality Assurance"
+    instructions: "./rules/qa.md"
+
+# Automated Agentic Architecture (The Workflow)
+workflow:
+  entry_point: "manager"
+  approval_mode: "user_gated" # Manager asks User before each phase
+  pipeline:
+    - name: "Requirements Phase"
+      source: "manager"
+      target: "analyst"
+      approval_required: true # Gate 1: User approves Analyst assignment
+      prompt: "Analyze user request and output a detailed JSON-formatted tech spec."
+
+    - name: "Spec Review"
+      source: "analyst"
+      target: "manager"
+      approval_required: true # Gate 2: User approves the tech spec
+      prompt: "Present the Analyst's spec to User for review."
+
+    - name: "Development Phase"
+      source: "manager"
+      target: "developer_pool"
+      approval_required: true # Gate 3: User approves Dev assignments
+      prompt: "Split these specs. Dev 1 handles Logic, Dev 2 handles API. Coordinate and merge."
+
+    - name: "Validation Phase"
+      source: "developer_pool"
+      target: "qa_engineer"
+      approval_required: true # Gate 4: User approves QA plan
+      prompt: "Test the merged output. Return 'PASSED' or 'FAILED' with detailed bug reports."
+
+    - name: "Feedback Loop"
+      condition: "if qa_engineer.output contains 'FAILED'"
+      target: "developer_pool"
+      approval_required: true # Gate 5: User approves fix plan
+      action: "REPAIR"
